@@ -1,0 +1,938 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#130c28">
+<title>For My BAKA ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:#130c28;
+  color:white;
+  font-family:'Nunito',sans-serif;
+  overflow:hidden;
+  height:100vh;
+  height:100dvh;
+}
+
+button{font-family:inherit;cursor:pointer;color:white;border:none}
+
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+
+.scene{
+  position:fixed;
+  inset:0;
+  display:none;
+  overflow:hidden;
+  text-align:center;
+}
+
+.scene.active{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.primary{
+  background:linear-gradient(135deg,#ff65ad,#a64eff);
+  padding:14px 26px;
+  border-radius:40px;
+  font-weight:800;
+  box-shadow:0 0 25px #ff65ad66;
+  transition:.3s;
+}
+
+.primary:active{transform:scale(.94)}
+
+#musicBtn{
+  position:fixed;
+  z-index:100;
+  top:14px;
+  right:14px;
+  border:1px solid #ffffff44;
+  background:#ffffff18;
+  padding:10px 15px;
+  border-radius:30px;
+  backdrop-filter:blur(10px);
+}
+
+/* OPENING */
+
+#opening{
+  background:
+  radial-gradient(ellipse at 50% 75%,#7b286a,transparent 55%),
+  linear-gradient(#160e31,#321641,#100b23);
+}
+
+.open-heart{
+  font-size:85px;
+  filter:drop-shadow(0 0 25px #ff65b5);
+  animation:beat 1.5s infinite;
+}
+
+.open-title{
+  font-size:clamp(60px,15vw,95px);
+  color:#ffc0df;
+  text-shadow:0 0 30px #ff62ae;
+  margin:12px;
+}
+
+.open-sub{
+  letter-spacing:2px;
+  font-size:11px;
+  color:#ffe0f0;
+  padding:0 20px;
+  margin-bottom:30px;
+}
+
+/* GARDEN */
+
+#garden{
+  background:
+  radial-gradient(ellipse at 50% 95%,#397b4b 0%,transparent 55%),
+  linear-gradient(#190e35,#52244e 55%,#173b31);
+}
+
+.garden-title{
+  position:absolute;
+  top:7%;
+  font-size:clamp(37px,9vw,57px);
+  color:#ffd1e6;
+  text-shadow:0 0 20px #ff70b8;
+  z-index:5;
+}
+
+.garden-sub{
+  position:absolute;
+  top:16%;
+  font-size:11px;
+  letter-spacing:1.5px;
+  color:#ffe6f1;
+  z-index:5;
+}
+
+.garden-area{
+  position:absolute;
+  inset:22% 3% 17%;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(4,1fr);
+  gap:12px 9px;
+  align-items:center;
+  justify-items:center;
+  background:linear-gradient(transparent,#153e2d66);
+}
+
+.flower{
+  position:relative;
+  width:100%;
+  height:100%;
+  min-height:65px;
+  max-width:105px;
+  background:transparent;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  animation:flowerSway 3s ease-in-out infinite alternate;
+  -webkit-tap-highlight-color:transparent;
+  transition:.3s;
+}
+
+.flower:nth-child(even){animation-delay:.8s}
+.flower:active{transform:scale(1.18)}
+
+.flower-icon{
+  font-size:clamp(32px,9vw,48px);
+  filter:drop-shadow(0 0 9px #ff9fcf);
+  z-index:2;
+  position:relative;
+}
+
+.stem{
+  width:4px;
+  height:32px;
+  border-radius:10px;
+  background:linear-gradient(#80e49b,#247343);
+  margin-top:-2px;
+  position:relative;
+}
+
+.stem:before,.stem:after{
+  content:"";
+  position:absolute;
+  width:14px;
+  height:7px;
+  background:#62bd79;
+  border-radius:100% 0 100% 0;
+}
+
+.stem:before{top:10px;left:-12px}
+.stem:after{top:20px;left:2px;transform:rotate(45deg)}
+
+.flower-count{
+  position:absolute;
+  bottom:11%;
+  z-index:5;
+  font-size:12px;
+  background:#ffffff18;
+  border:1px solid #ffffff22;
+  border-radius:30px;
+  padding:9px 18px;
+  backdrop-filter:blur(8px);
+}
+
+#gardenNext{
+  position:absolute;
+  bottom:3%;
+  z-index:10;
+}
+
+#messageBox{
+  position:absolute;
+  z-index:30;
+  width:84%;
+  max-width:350px;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%) scale(.8);
+  padding:25px 18px;
+  border-radius:24px;
+  border:1px solid #ffc1df77;
+  background:#28153df2;
+  box-shadow:0 0 45px #ff72bb88;
+  backdrop-filter:blur(18px);
+  opacity:0;
+  visibility:hidden;
+  transition:.3s;
+}
+
+#messageBox.show{
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,-50%) scale(1);
+}
+
+#messageBox h2{
+  font-size:35px;
+  color:#ffafd3;
+  margin-bottom:12px;
+}
+
+#messageText{
+  font-size:15px;
+  line-height:1.8;
+  color:#fff0f8;
+}
+
+/* UNIVERSE */
+
+#universe{
+  background:radial-gradient(ellipse at center,#38205c,#17102f 55%,#080a19);
+}
+
+#stars{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+.galaxy-title{
+  position:absolute;
+  top:7%;
+  z-index:3;
+  font-size:clamp(40px,10vw,65px);
+  color:#ebcaff;
+  text-shadow:0 0 25px #bc7aff;
+}
+
+.galaxy-sub{
+  position:absolute;
+  top:17%;
+  font-size:10px;
+  letter-spacing:2px;
+  color:#e6d4ff;
+  z-index:3;
+}
+
+.cosmos{
+  position:relative;
+  width:min(88vw,370px);
+  height:min(88vw,370px);
+  margin-top:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:3;
+}
+
+.central-glow{
+  position:absolute;
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  background:#b16cff22;
+  box-shadow:0 0 55px 25px #a35dff33;
+  animation:beat 2s infinite;
+}
+
+.orbit-path{
+  position:absolute;
+  width:88%;
+  height:54%;
+  border:1px solid #e2b8ff55;
+  border-radius:50%;
+  box-shadow:0 0 15px #cb8aff22;
+  transform:rotate(-20deg);
+}
+
+.orbit-path:after{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px dashed #ffffff20;
+  border-radius:50%;
+}
+
+.orbit-heart{
+  position:absolute;
+  width:75px;
+  height:95px;
+  display:flex;
+  align-items:center;
+  flex-direction:column;
+  justify-content:center;
+  filter:drop-shadow(0 0 15px #ff72c4);
+  z-index:5;
+  will-change:transform;
+}
+
+.orbit-heart .emoji{
+  font-size:43px;
+  animation:beat 1.5s infinite;
+}
+
+.orbit-heart .label{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  white-space:nowrap;
+  color:#ffe0f4;
+  margin-top:5px;
+  text-shadow:0 0 10px #ff7ec8;
+}
+
+#herHeart{
+  animation:herOrbit 7s linear infinite;
+}
+
+#myHeart{
+  animation:myOrbit 7s linear infinite;
+}
+
+@keyframes herOrbit{
+  0%{transform:translate(0,-100px)}
+  25%{transform:translate(130px,0)}
+  50%{transform:translate(0,100px)}
+  75%{transform:translate(-130px,0)}
+  100%{transform:translate(0,-100px)}
+}
+
+@keyframes myOrbit{
+  0%{transform:translate(0,100px)}
+  25%{transform:translate(-130px,0)}
+  50%{transform:translate(0,-100px)}
+  75%{transform:translate(130px,0)}
+  100%{transform:translate(0,100px)}
+}
+
+.galaxy-name{
+  position:absolute;
+  bottom:20%;
+  z-index:5;
+  font-size:clamp(48px,13vw,78px);
+  letter-spacing:10px;
+  color:#fff1ff;
+  text-shadow:0 0 15px white,0 0 35px #bd74ff,0 0 65px #b55eff;
+  animation:nameGlow 2s infinite alternate;
+}
+
+.galaxy-message{
+  position:absolute;
+  bottom:10%;
+  padding:0 22px;
+  color:#f2dfff;
+  font-size:14px;
+  line-height:1.8;
+  z-index:5;
+}
+
+#universeNext{
+  position:absolute;
+  bottom:2%;
+  z-index:10;
+}
+
+/* FINAL */
+
+#final{
+  background:
+  radial-gradient(ellipse at center,#63264f,#2c163d 55%,#100b20);
+}
+
+.final-heart{
+  font-size:80px;
+  filter:drop-shadow(0 0 30px #ff65b5);
+  animation:beat 1.5s infinite;
+}
+
+.final-title{
+  font-size:clamp(48px,12vw,75px);
+  color:#ffc4df;
+  text-shadow:0 0 25px #ff66ad;
+  margin:12px;
+}
+
+.final-text{
+  padding:0 25px;
+  max-width:380px;
+  font-size:15px;
+  line-height:2;
+  color:#ffeaf4;
+}
+
+.final-highlight{
+  font-size:26px;
+  color:#ffadd4;
+}
+
+.signature{
+  font-size:40px;
+  color:#ffb8d9;
+  margin:17px;
+}
+
+/* FLOATING EFFECTS */
+
+.particle{
+  position:absolute;
+  pointer-events:none;
+  z-index:8;
+  animation:fall linear forwards;
+}
+
+.firefly{
+  position:absolute;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#fff4b0;
+  box-shadow:0 0 12px 4px #fff2a6;
+  animation:firefly 5s ease-in-out infinite alternate;
+}
+
+@keyframes beat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.17)}
+}
+
+@keyframes flowerSway{
+  from{transform:rotate(-5deg) translateY(0)}
+  to{transform:rotate(5deg) translateY(-5px)}
+}
+
+@keyframes nameGlow{
+  from{filter:brightness(.8)}
+  to{filter:brightness(1.5)}
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(500deg);opacity:0}
+}
+
+@keyframes firefly{
+  from{transform:translate(0,0);opacity:.2}
+  to{transform:translate(30px,-50px);opacity:1}
+}
+
+@media(max-height:680px){
+  .garden-title{top:4%}
+  .garden-sub{top:13%}
+  .garden-area{inset:19% 3% 17%;gap:3px}
+  .flower-icon{font-size:30px}
+  .stem{height:19px}
+  .cosmos{width:245px;height:245px}
+  .galaxy-name{bottom:17%}
+  .galaxy-message{bottom:7%;font-size:12px}
+}
+
+@media(min-width:600px){
+  .garden-area{
+    max-width:520px;
+    left:50%;
+    transform:translateX(-50%);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<button id="musicBtn" onclick="toggleMusic()">♫ Music OFF</button>
+
+<!-- OPENING -->
+
+<section class="scene active" id="opening">
+  <div class="open-heart">💗</div>
+  <h1 class="script open-title">For BAKA</h1>
+  <p class="open-sub">A MAGICAL WORLD MADE ONLY FOR YOU</p>
+  <p style="font-size:14px;color:#ffe2f0;margin-bottom:28px">
+    I have something beautiful to show you...
+  </p>
+  <button class="primary" onclick="startJourney()">
+    Enter My World ✨
+  </button>
+</section>
+
+<!-- GARDEN -->
+
+<section class="scene" id="garden">
+
+  <h1 class="script garden-title">Garden of Love</h1>
+  <p class="garden-sub">12 FLOWERS • 12 REASONS • INFINITE LOVE 🌸</p>
+
+  <div class="garden-area" id="gardenArea"></div>
+
+  <div class="flower-count" id="progress">
+    0 / 12 flowers discovered 💗
+  </div>
+
+  <div id="messageBox">
+    <h2 class="script">Dear BAKA 🌹</h2>
+    <p id="messageText"></p>
+    <br>
+    <button class="primary" onclick="closeMessage()">
+      More flowers 💗
+    </button>
+  </div>
+
+  <button class="primary" id="gardenNext" onclick="goUniverse()">
+    Enter My Universe 🌌
+  </button>
+
+</section>
+
+<!-- UNIVERSE -->
+
+<section class="scene" id="universe">
+
+  <canvas id="stars"></canvas>
+
+  <h1 class="script galaxy-title">My Universe</h1>
+  <p class="galaxy-sub">TWO HEARTS • ONE INFINITE LOVE</p>
+
+  <div class="cosmos">
+
+    <div class="central-glow"></div>
+    <div class="orbit-path"></div>
+
+    <div class="orbit-heart" id="herHeart">
+      <span class="emoji">❤️</span>
+      <span class="label">BAKA'S HEART</span>
+    </div>
+
+    <div class="orbit-heart" id="myHeart">
+      <span class="emoji">💗</span>
+      <span class="label">MY HEART</span>
+    </div>
+
+  </div>
+
+  <h1 class="script galaxy-name">BAKA</h1>
+
+  <p class="galaxy-message">
+    Her heart and my heart...<br>
+    Two souls, one universe. ❤️
+  </p>
+
+  <button class="primary" id="universeNext" onclick="showFinal()">
+    One Last Thing 💌
+  </button>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="scene" id="final">
+
+  <div class="final-heart">💗</div>
+
+  <h1 class="script final-title">My BAKA</h1>
+
+  <p class="final-text">
+    Among billions of stars,<br>
+    <strong class="final-highlight">I choose you.</strong>
+    <br><br>
+
+    Her heart and my heart may travel
+    through different paths,
+    but somehow they always find
+    their way back to each other.
+    <br><br>
+
+    In every lifetime, every galaxy,
+    and every universe...
+    I would still search for you.
+    <br><br>
+
+    You are my favourite flower,
+    my brightest star,
+    and my forever. ❤️
+  </p>
+
+  <div class="script signature">Forever yours...</div>
+
+  <button class="primary" onclick="restart()">
+    Experience Again ↻
+  </button>
+
+</section>
+
+<script>
+
+/* LOVE MESSAGES */
+
+const messages=[
+"Your smile makes even my darkest days feel like sunshine. ☀️",
+"If I could grow a garden, every flower would remind me of you. 🌹",
+"You are the prettiest thought in my mind. 💗",
+"I don't need a thousand wishes. I just need you. 🥹",
+"Your happiness is one of my favourite things in this world. 🌸",
+"Even the stars would be jealous of your beauty. ✨",
+"You make ordinary moments feel magical. 🦋",
+"If love were a flower, my heart would bloom only for you. 🌷",
+"No matter how big the universe gets, my heart has room for only you. 💞",
+"You are my favourite hello and my hardest goodbye. ❤️",
+"I would choose your hand in every lifetime. 🤝",
+"My world is more beautiful simply because you exist. 💖"
+];
+
+const flowerTypes=[
+"🌹","🌷","🌸","🌺",
+"🌻","💐","🌼","🪷",
+"🌹","🌸","🌷","🌺"
+];
+
+let discovered=new Set();
+let musicOn=false;
+let audioCtx=null;
+let musicTimer=null;
+let noteIndex=0;
+let starAnimation=null;
+
+/* SCENE CONTROL */
+
+function scene(id){
+  document.querySelectorAll('.scene').forEach(s=>{
+    s.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+}
+
+function startJourney(){
+  scene('garden');
+  createFlowers();
+  createFireflies();
+}
+
+function goUniverse(){
+  scene('universe');
+  startStars();
+}
+
+function showFinal(){
+  scene('final');
+  createParticles(30);
+}
+
+function restart(){
+  discovered.clear();
+  document.getElementById('progress').textContent=
+    '0 / 12 flowers discovered 💗';
+
+  document.getElementById('messageBox').classList.remove('show');
+
+  scene('opening');
+}
+
+/* GARDEN FLOWERS */
+
+function createFlowers(){
+
+  const area=document.getElementById('gardenArea');
+  area.innerHTML='';
+
+  flowerTypes.forEach((flower,i)=>{
+
+    const btn=document.createElement('button');
+    btn.className='flower';
+
+    btn.innerHTML=`
+      <span class="flower-icon">${flower}</span>
+      <span class="stem"></span>
+    `;
+
+    btn.setAttribute('aria-label','Flower '+(i+1));
+
+    btn.style.animationDelay=(i*.16)+'s';
+
+    btn.onclick=()=>openFlower(i);
+
+    area.appendChild(btn);
+
+  });
+}
+
+function openFlower(i){
+
+  document.getElementById('messageText').textContent=messages[i];
+
+  document.getElementById('messageBox').classList.add('show');
+
+  discovered.add(i);
+
+  document.getElementById('progress').textContent=
+    discovered.size+' / 12 flowers discovered 💗';
+
+  createParticles(10);
+}
+
+function closeMessage(){
+  document.getElementById('messageBox').classList.remove('show');
+}
+
+/* FIREFLIES */
+
+function createFireflies(){
+
+  const garden=document.getElementById('garden');
+
+  garden.querySelectorAll('.firefly').forEach(e=>e.remove());
+
+  for(let i=0;i<35;i++){
+
+    const f=document.createElement('div');
+
+    f.className='firefly';
+    f.style.left=Math.random()*100+'%';
+    f.style.top=(25+Math.random()*65)+'%';
+    f.style.animationDelay=Math.random()*5+'s';
+    f.style.animationDuration=(3+Math.random()*5)+'s';
+
+    garden.appendChild(f);
+  }
+}
+
+/* FALLING PETALS AND PARTICLES */
+
+function createParticles(amount){
+
+  const emojis=['🌸','💗','✨','🌷','💕'];
+
+  for(let i=0;i<amount;i++){
+
+    const p=document.createElement('div');
+
+    p.className='particle';
+    p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+
+    p.style.left=Math.random()*100+'%';
+    p.style.top='-30px';
+    p.style.fontSize=(14+Math.random()*18)+'px';
+    p.style.animationDuration=(3+Math.random()*4)+'s';
+
+    document.body.appendChild(p);
+
+    setTimeout(()=>p.remove(),7500);
+  }
+}
+
+setInterval(()=>{
+  if(document.getElementById('garden').classList.contains('active')){
+    createParticles(2);
+  }
+},1800);
+
+/* GALAXY STAR ANIMATION */
+
+function startStars(){
+
+  const canvas=document.getElementById('stars');
+  const ctx=canvas.getContext('2d');
+
+  let stars=[];
+
+  function resize(){
+
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+
+    canvas.width=window.innerWidth*dpr;
+    canvas.height=window.innerHeight*dpr;
+
+    canvas.style.width=window.innerWidth+'px';
+    canvas.style.height=window.innerHeight+'px';
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    stars=Array.from({length:180},()=>({
+      x:Math.random()*window.innerWidth,
+      y:Math.random()*window.innerHeight,
+      r:Math.random()*1.7+.3,
+      phase:Math.random()*6,
+      speed:.008+Math.random()*.02
+    }));
+  }
+
+  resize();
+
+  window.addEventListener('resize',resize);
+
+  function draw(){
+
+    if(!document.getElementById('universe').classList.contains('active')){
+      starAnimation=null;
+      return;
+    }
+
+    ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+
+    stars.forEach(s=>{
+
+      s.phase+=s.speed;
+
+      const alpha=.25+Math.abs(Math.sin(s.phase))*.75;
+
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+
+      ctx.fillStyle=`rgba(255,240,255,${alpha})`;
+
+      ctx.shadowBlur=9;
+      ctx.shadowColor='#d9a5ff';
+
+      ctx.fill();
+    });
+
+    starAnimation=requestAnimationFrame(draw);
+  }
+
+  if(starAnimation)cancelAnimationFrame(starAnimation);
+
+  draw();
+}
+
+/* ORIGINAL SOFT PIANO-STYLE MUSIC */
+
+const chords=[
+  [261.63,329.63,392.00,523.25],
+  [293.66,349.23,440.00,587.33],
+  [246.94,329.63,392.00,493.88],
+  [261.63,349.23,440.00,523.25]
+];
+
+function playNote(freq,time,duration,volume){
+
+  if(!audioCtx)return;
+
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+
+  osc.type='sine';
+  osc.frequency.setValueAtTime(freq,time);
+
+  gain.gain.setValueAtTime(.001,time);
+  gain.gain.linearRampToValueAtTime(volume,time+.12);
+  gain.gain.exponentialRampToValueAtTime(.001,time+duration);
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc.start(time);
+  osc.stop(time+duration+.1);
+}
+
+function musicLoop(){
+
+  if(!musicOn||!audioCtx)return;
+
+  const chord=chords[Math.floor(noteIndex/4)%chords.length];
+  const now=audioCtx.currentTime;
+
+  playNote(chord[noteIndex%4],now,2.2,.035);
+
+  if(noteIndex%4===0){
+    playNote(chord[0]/2,now,3,.025);
+  }
+
+  if(noteIndex%2===0){
+    playNote(chord[2],now+.35,1.7,.014);
+  }
+
+  noteIndex++;
+
+  musicTimer=setTimeout(musicLoop,950);
+}
+
+async function toggleMusic(){
+
+  try{
+
+    if(!audioCtx){
+
+      const AudioContextClass=
+        window.AudioContext||window.webkitAudioContext;
+
+      if(!AudioContextClass){
+        alert('Your browser does not support music playback.');
+        return;
+      }
+
+      audioCtx=new AudioContextClass();
+    }
+
+    if(audioCtx.state==='suspended'){
+      await audioCtx.resume();
+    }
+
+    musicOn=!musicOn;
+
+    if(musicOn){
+      noteIndex=0;
+      musicLoop();
+    }else{
+      clearTimeout(musicTimer);
+    }
+
+    document.getElementById('musicBtn').textContent=
+      musicOn?'♫ Music ON':'♫ Music OFF';
+
+  }catch(error){
+    console.log(error);
+  }
+}
+
+/* INITIAL EFFECT */
+
+createParticles(12);
+
+</script>
+</body>
+</html>
